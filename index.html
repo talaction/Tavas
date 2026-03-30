@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+  <title>נְקוּדָּה לִנְקוּדָּה!</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <!-- TITLE SCREEN -->
+  <div id="screen-title" class="screen active">
+    <div class="title-content">
+      <div class="floating-dots-bg"></div>
+      <h1 class="game-title">נְקוּדָּה לִנְקוּדָּה!</h1>
+      <p class="subtitle">חַבְּרוּ אֶת הַנְּקוּדוֹת וְגַלּוּ אֶת הַתְּמוּנָה!</p>
+      <button id="btn-play" class="btn btn-play" onclick="App.showCategories()">שַׂחֲקוּ!</button>
+    </div>
+  </div>
+
+  <!-- CATEGORY SELECT -->
+  <div id="screen-categories" class="screen">
+    <div class="screen-header">
+      <button class="btn-back" onclick="App.showTitle()">&#8594;</button>
+      <h2>בַּחֲרוּ קָטֵגוֹרְיָה!</h2>
+      <div class="header-spacer"></div>
+    </div>
+    <div class="category-grid">
+      <button class="category-card" data-category="animals" onclick="App.showPuzzles('animals')">
+        <span class="category-icon">&#129058;</span>
+        <span class="category-name">חַיּוֹת</span>
+        <span class="category-count" id="count-animals"></span>
+      </button>
+      <button class="category-card" data-category="nature" onclick="App.showPuzzles('nature')">
+        <span class="category-icon">&#127803;</span>
+        <span class="category-name">טֶבַע</span>
+        <span class="category-count" id="count-nature"></span>
+      </button>
+      <button class="category-card" data-category="objects" onclick="App.showPuzzles('objects')">
+        <span class="category-icon">&#11088;</span>
+        <span class="category-name">דְּבָרִים כֵּיפִיִּים</span>
+        <span class="category-count" id="count-objects"></span>
+      </button>
+      <button class="category-card" data-category="cartoons" onclick="App.showPuzzles('cartoons')">
+        <span class="category-icon">&#129412;</span>
+        <span class="category-name">דְּמוּיוֹת מְצוּיָּרוֹת</span>
+        <span class="category-count" id="count-cartoons"></span>
+      </button>
+    </div>
+    <button class="btn btn-surprise" onclick="App.surpriseMe()">הַפְתִּיעוּ אוֹתִי!</button>
+  </div>
+
+  <!-- PUZZLE SELECT -->
+  <div id="screen-puzzles" class="screen">
+    <div class="screen-header">
+      <button class="btn-back" onclick="App.showCategories()">&#8594;</button>
+      <h2 id="puzzle-list-title">חַיּוֹת</h2>
+      <div class="header-spacer"></div>
+    </div>
+    <div class="puzzle-grid" id="puzzle-grid"></div>
+  </div>
+
+  <!-- GAME SCREEN -->
+  <div id="screen-game" class="screen">
+    <div class="game-header">
+      <button class="btn-back" onclick="App.exitGame()">&#8594;</button>
+      <h2 id="game-title">חַתְלָתוּל</h2>
+      <button class="btn-sound" id="btn-sound" onclick="AudioManager.toggle()">&#128266;</button>
+    </div>
+    <div class="game-area" id="game-area">
+      <canvas id="game-canvas"></canvas>
+      <div class="dots-container" id="dots-container"></div>
+    </div>
+    <div class="game-footer">
+      <div class="progress-bar">
+        <div class="progress-fill" id="progress-fill"></div>
+      </div>
+      <span class="progress-text" id="progress-text">0 / 0</span>
+    </div>
+  </div>
+
+  <!-- CELEBRATION OVERLAY -->
+  <div id="celebration-overlay" class="celebration-overlay hidden">
+    <canvas id="confetti-canvas"></canvas>
+    <div class="celebration-content">
+      <div class="celebration-text" id="celebration-text">Amazing!</div>
+      <div class="celebration-emoji" id="celebration-emoji"></div>
+      <button class="btn btn-next" id="btn-next" onclick="App.nextPuzzle()">הַפָּאזֶל הַבָּא!</button>
+    </div>
+  </div>
+
+  <script src="data/puzzles-animals.js"></script>
+  <script src="data/puzzles-nature.js"></script>
+  <script src="data/puzzles-objects.js"></script>
+  <script src="data/puzzles-cartoons.js"></script>
+  <script src="js/audio-manager.js"></script>
+  <script src="js/canvas-renderer.js"></script>
+  <script src="js/animations.js"></script>
+  <script src="js/puzzle-manager.js"></script>
+  <script src="js/game-engine.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
